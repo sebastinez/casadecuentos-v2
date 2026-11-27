@@ -1,7 +1,6 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { createPocketBase } from '$lib/server/pocketbase';
-import { getBooksByIds } from '$lib/server/catalog';
+import { createPocketBase } from '#lib/server/pocketbase.ts';
+import { getBooksByIds } from '#lib/server/catalog.ts';
 
 // Resolves the cart's book ids to display detail (title/price/stock/cover) for
 // the cart page. The cart lives in the browser's localStorage (ids + quantities
@@ -19,9 +18,9 @@ export const GET: RequestHandler = async ({ url }) => {
 		.map((id) => id.trim())
 		.filter((id) => id !== '');
 
-	if (ids.length === 0) return json([]);
+	if (ids.length === 0) return Response.json([]);
 
 	const pb = createPocketBase();
 	const books = await getBooksByIds(pb, ids);
-	return json(books);
+	return Response.json(books);
 };

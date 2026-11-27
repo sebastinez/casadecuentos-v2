@@ -2,8 +2,8 @@
 	import { fade, fly } from 'svelte/transition';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { page } from '$app/state';
-	import { portal } from '$lib/actions/portal';
-	import { t } from '$lib/i18n';
+	import { portal } from '#lib/actions/portal.ts';
+	import { t } from '#lib/i18n/index.ts';
 
 	type NavItem = { href: string; label: string };
 	let { nav }: { nav: NavItem[] } = $props();

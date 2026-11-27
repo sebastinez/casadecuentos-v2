@@ -1,10 +1,10 @@
 import type Stripe from 'stripe';
 import type PocketBase from 'pocketbase';
-import type { CartItem } from '$lib/cart/cart';
-import { getBooksByIds } from '$lib/server/catalog';
-import { shippingCost, type ShippingRate, type Urgency } from '$lib/shipping';
-import { isCompleteShippingAddress, type ShippingAddress } from '$lib/shipping-address';
-import { DEFAULT_LOCALE, type Locale } from '$lib/i18n';
+import type { CartItem } from '#lib/cart/cart.ts';
+import { getBooksByIds } from '#lib/server/catalog.ts';
+import { shippingCost, type ShippingRate, type Urgency } from '#lib/shipping.ts';
+import { isCompleteShippingAddress, type ShippingAddress } from '#lib/shipping-address.ts';
+import { DEFAULT_LOCALE, type Locale } from '#lib/i18n/index.ts';
 import { buildOrder, CheckoutError, type CatalogPort } from './order';
 import { buildSessionParams } from './stripe-params';
 

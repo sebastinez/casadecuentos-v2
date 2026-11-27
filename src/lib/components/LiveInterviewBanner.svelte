@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { t, localizedField } from '$lib/i18n';
-	import type { Banner } from '$lib/server/content';
+	import { t, localizedField } from '#lib/i18n/index.ts';
+	import type { Banner } from '#lib/server/content.ts';
 
 	let { banner }: { banner: Banner } = $props();
 

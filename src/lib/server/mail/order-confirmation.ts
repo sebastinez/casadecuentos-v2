@@ -1,7 +1,7 @@
-import { t, DEFAULT_LOCALE, type Locale } from '$lib/i18n';
-import { site } from '$lib/site';
-import type { OrderLine } from '$lib/server/checkout/order';
-import type { Urgency } from '$lib/shipping';
+import { t, DEFAULT_LOCALE, type Locale } from '#lib/i18n/index.ts';
+import { site } from '#lib/site.ts';
+import type { OrderLine } from '#lib/server/checkout/order.ts';
+import type { Urgency } from '#lib/shipping.ts';
 import type { MailMessage } from './transport';
 
 // Pure builder for the order-confirmation email: given the paid order's snapshot it

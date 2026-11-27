@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
-import { createPocketBase } from '$lib/server/pocketbase';
-import { listBooks, listTaxonomy } from '$lib/server/catalog';
+import { createPocketBase } from '#lib/server/pocketbase.ts';
+import { listBooks, listTaxonomy } from '#lib/server/catalog.ts';
 
 // Server-only load: the browser hits this SvelteKit endpoint, which talks to
 // PocketBase. Filtering/search/sort come in as URL query params (shareable,

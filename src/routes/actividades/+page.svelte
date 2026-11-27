@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { t, localizedField, localizeHref } from '$lib/i18n';
-	import { formatEventDate } from '$lib/datetime';
+	import { t, localizedField, localizeHref } from '#lib/i18n/index.ts';
+	import { formatEventDate } from '#lib/datetime.ts';
 
 	let { data }: { data: PageData } = $props();
 

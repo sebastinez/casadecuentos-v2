@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { t, localizedField } from '$lib/i18n';
-	import { cart } from '$lib/cart/cart.svelte';
-	import AddToCartButton from '$lib/components/AddToCartButton.svelte';
+	import { t, localizedField } from '#lib/i18n/index.ts';
+	import { cart } from '#lib/cart/cart.svelte.ts';
+	import AddToCartButton from '#lib/components/AddToCartButton.svelte';
 
 	let { data }: { data: PageData } = $props();
 

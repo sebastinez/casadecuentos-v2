@@ -1,8 +1,8 @@
 import type PocketBase from 'pocketbase';
-import { watchUrl, thumbnailUrl } from '$lib/youtube';
+import { watchUrl, thumbnailUrl } from '#lib/youtube.ts';
 
 // The `videos` read. Videos store only a bare YouTube `video_id`; the watch +
-// thumbnail URLs are derived server-side (via the pure `$lib/youtube`) so the BFF
+// thumbnail URLs are derived server-side (via the pure `#lib/youtube.ts`) so the BFF
 // shape is ready to render.
 
 // A video as the /videos page consumes it. `title`/`description` are localizable

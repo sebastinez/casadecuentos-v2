@@ -107,12 +107,12 @@ v1 is **Spanish-only** but **architected for German**: `title`/`description`/ban
 
 ## Testing Decisions
 
-- **Philosophy (matches the repo):** test external behavior, not implementation details. Pure, bug-prone logic gets isolated unit tests; thin PocketBase read-wrappers are integration-tested, not unit-tested (the same split as `$lib/datetime` vs `listUpcomingEvents`).
+- **Philosophy (matches the repo):** test external behavior, not implementation details. Pure, bug-prone logic gets isolated unit tests; thin PocketBase read-wrappers are integration-tested, not unit-tested (the same split as `#lib/datetime` vs `listUpcomingEvents`).
 - **Unit-tested modules:**
   - YouTube derivation — assert `watchUrl` and `thumbnailUrl` for given IDs (and that `hqdefault` is used, not `maxresdefault`).
   - Next-interview selector — given several active in-window banners, the earliest-`start` one wins; empty input yields none; single input passes through.
 - **Not unit-tested:** `listVideos` (thin PB read, consistent with `events.ts`/`content.ts`); the route load; the `VideoCard` / `LiveInterviewBanner` components.
-- **Prior art:** `$lib/datetime.spec.ts`, `$lib/cart/cart.spec.ts`, `$lib/search/catalog-index.spec.ts`, `$lib/i18n/i18n.spec.ts` for the pure-module unit-test style; `$lib/server/events.ts` and `$lib/server/content.ts` as the read-wrapper precedent.
+- **Prior art:** `#lib/datetime.spec.ts`, `$lib/cart/cart.spec.ts`, `$lib/search/catalog-index.spec.ts`, `$lib/i18n/i18n.spec.ts` for the pure-module unit-test style; `$lib/server/events.ts` and `$lib/server/content.ts` as the read-wrapper precedent.
 
 ## Out of Scope
 

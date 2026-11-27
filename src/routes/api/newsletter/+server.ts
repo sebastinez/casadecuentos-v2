@@ -1,7 +1,6 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { subscribeToNewsletter } from '$lib/server/newsletter';
-import { createRateLimiter } from '$lib/server/rate-limit';
+import { subscribeToNewsletter } from '#lib/server/newsletter.ts';
+import { createRateLimiter } from '#lib/server/rate-limit.ts';
 
 // Footer newsletter sign-up. Lives under /api because the form is in the root
 // layout (every page), so it can't be a page form action. The browser posts
@@ -24,23 +23,23 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 
 	// Honeypot tripped → pretend success so the bot learns nothing.
 	if (String(body?.website ?? '').trim()) {
-		return json({ ok: true });
+		return Response.json({ ok: true });
 	}
 
 	if (!limiter.check(getClientAddress())) {
-		return json({ error: 'rateLimited' }, { status: 429 });
+		return Response.json({ error: 'rateLimited' }, { status: 429 });
 	}
 
 	if (!looksLikeEmail(email)) {
-		return json({ error: 'invalid' }, { status: 400 });
+		return Response.json({ error: 'invalid' }, { status: 400 });
 	}
 
 	try {
 		await subscribeToNewsletter(email);
 	} catch (err) {
 		console.error('[newsletter] subscribe failed:', err);
-		return json({ error: 'failed' }, { status: 502 });
+		return Response.json({ error: 'failed' }, { status: 502 });
 	}
 
-	return json({ ok: true });
+	return Response.json({ ok: true });
 };

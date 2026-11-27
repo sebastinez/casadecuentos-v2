@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { t, localizedField, localizeHref } from '$lib/i18n';
-	import type { Banner } from '$lib/server/content';
+	import { t, localizedField, localizeHref } from '#lib/i18n/index.ts';
+	import type { Banner } from '#lib/server/content.ts';
 
 	let { banners }: { banners: Banner[] } = $props();
 

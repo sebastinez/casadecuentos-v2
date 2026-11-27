@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { t, localizeHref } from '$lib/i18n';
+	import { t, localizeHref } from '#lib/i18n/index.ts';
 
 	const locale = $derived(page.data.locale);
 

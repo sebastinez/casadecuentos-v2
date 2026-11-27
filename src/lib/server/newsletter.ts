@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { RESEND_FULL_API_KEY, RESEND_AUDIENCE_ID } from '$app/env/private';
 
 // Newsletter sign-up → a Resend contact. Same shape as the mail transport: a
 // minimal `fetch` POST, no SDK dependency, and a logging fallback when
@@ -10,14 +10,14 @@ import { env } from '$env/dynamic/private';
 // Optional `RESEND_AUDIENCE_ID` scopes the contact to a specific audience/segment;
 // without it the contact is created at the account level.
 export async function subscribeToNewsletter(email: string): Promise<void> {
-	const apiKey = env.RESEND_FULL_API_KEY;
+	const apiKey = RESEND_FULL_API_KEY;
 	if (!apiKey) {
 		console.info(`[newsletter:dev] would subscribe ${email}`);
 		return;
 	}
 
 	const body: Record<string, unknown> = { email, unsubscribed: false };
-	if (env.RESEND_AUDIENCE_ID) body.audience_id = env.RESEND_AUDIENCE_ID;
+	if (RESEND_AUDIENCE_ID) body.audience_id = RESEND_AUDIENCE_ID;
 
 	const res = await fetch('https://api.resend.com/contacts', {
 		method: 'POST',

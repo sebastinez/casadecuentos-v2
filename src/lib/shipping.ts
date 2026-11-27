@@ -1,4 +1,4 @@
-// Weight-based shipping, the pure core. Outside `$lib/server` on purpose: both the
+// Weight-based shipping, the pure core. Outside `#lib/server` on purpose: both the
 // cart page (client) and the checkout BFF (server) compute the same cost from the
 // same rate table. Framework- and side-effect-free, unit-testable in plain Node.
 //

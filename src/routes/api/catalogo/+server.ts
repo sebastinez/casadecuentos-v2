@@ -1,7 +1,6 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { createPocketBase } from '$lib/server/pocketbase';
-import { listSearchEntries } from '$lib/server/catalog';
+import { createPocketBase } from '#lib/server/pocketbase.ts';
+import { listSearchEntries } from '#lib/server/catalog.ts';
 
 // Serves the precomputed, lightweight catalog index that drives the header fuzzy
 // search. The browser fetches this once (lazily, on first opening the search), builds
@@ -19,5 +18,5 @@ export const GET: RequestHandler = async ({ setHeaders }) => {
 		'cache-control': 'public, max-age=300, stale-while-revalidate=3600'
 	});
 
-	return json(entries);
+	return Response.json(entries);
 };

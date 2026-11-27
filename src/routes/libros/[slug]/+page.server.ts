@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { createPocketBase } from '$lib/server/pocketbase';
-import { getBookBySlug } from '$lib/server/catalog';
-import { DEFAULT_LOCALE, LOCALES, localeFromPathname } from '$lib/i18n';
+import { createPocketBase } from '#lib/server/pocketbase.ts';
+import { getBookBySlug } from '#lib/server/catalog.ts';
+import { DEFAULT_LOCALE, LOCALES, localeFromPathname } from '#lib/i18n/index.ts';
 
 // Server-only load for the product detail page. Reads one book (with taxonomy
 // expanded) from PocketBase; an unknown slug yields a 404. Image URLs are minted

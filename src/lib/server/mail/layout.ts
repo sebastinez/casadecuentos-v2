@@ -1,5 +1,5 @@
-import { t, type Locale } from '$lib/i18n';
-import { site } from '$lib/site';
+import { t, type Locale } from '#lib/i18n/index.ts';
+import { site } from '#lib/site.ts';
 
 // Shared branded email shell — the header/card/footer chrome of the order
 // confirmation (`order-confirmation.ts`), generalised so any transactional mail

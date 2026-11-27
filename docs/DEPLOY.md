@@ -24,7 +24,7 @@ Config artifacts live in [`deploy/`](../deploy): two systemd units, the
         └───────────┬───────────────────────────────┬─────────────┘
                     ▼                                 ▼
             SvelteKit BFF (:3000)             PocketBase (:8090)
-            node build, ORIGIN set            data.db + image storage
+            node build, paths.origin          data.db + image storage
                     │                                 ▲
                     └── POCKETBASE_URL=https://pb.… ───┘
                         (pinned to 127.0.0.1 in /etc/hosts → no public hairpin)
@@ -82,10 +82,10 @@ stays put.
 | AAAA | `preview` | `<server IPv6>` _(optional)_                                |
 
 A-records alone suffice. The committed [`Caddyfile`](../deploy/Caddyfile) and
-`ORIGIN` are preconfigured for `preview.casadecuentos.ch`.
+`paths.origin` (in `vite.config.ts`) set the public host.
 
 **Go live later:** add `@` + `www` A/AAAA → the box, uncomment the apex/www
-blocks in the `Caddyfile`, switch `ORIGIN` to `https://casadecuentos.ch`, point
+blocks in the `Caddyfile`, set `paths.origin` in `vite.config.ts` to `https://casadecuentos.ch` and rebuild, point
 the Stripe webhook at the apex, and `systemctl reload caddy && systemctl restart
 casadecuentos`.
 
@@ -162,7 +162,7 @@ cd /opt/casadecuentos
 pnpm install --frozen-lockfile
 pnpm build                                     # produces ./build (adapter-node)
 
-# Env file (PocketBase URL, ORIGIN, Stripe/Resend/PB-admin keys)
+# Env file (PocketBase URL, Stripe/Resend/PB-admin keys)
 cp deploy/sveltekit.env.example /etc/casadecuentos/sveltekit.env
 $EDITOR /etc/casadecuentos/sveltekit.env
 chmod 600 /etc/casadecuentos/sveltekit.env

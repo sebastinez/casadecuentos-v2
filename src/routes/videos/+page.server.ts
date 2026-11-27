@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
-import { createPocketBase } from '$lib/server/pocketbase';
-import { listVideos } from '$lib/server/videos';
-import { listBanners } from '$lib/server/content';
-import { selectNextInterview } from '$lib/server/interviews';
+import { createPocketBase } from '#lib/server/pocketbase.ts';
+import { listVideos } from '#lib/server/videos.ts';
+import { listBanners } from '#lib/server/content.ts';
+import { selectNextInterview } from '#lib/server/interviews.ts';
 
 // Videos listing load: the active videos (newest first) plus the single most
 // imminent live-interview banner (or null). The interview is composed from the

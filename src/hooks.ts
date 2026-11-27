@@ -1,5 +1,5 @@
-import type { Reroute } from '@sveltejs/kit';
-import { stripLocale } from '$lib/i18n';
+import type { Reroute } from '@sveltejs/kit/hooks';
+import { stripLocale } from '#lib/i18n/index.ts';
 
 // Map both `/es/<path>` and `/de/<path>` onto the single canonical route tree, so we
 // don't duplicate every route under a `[[lang]]` directory. The locale itself is read

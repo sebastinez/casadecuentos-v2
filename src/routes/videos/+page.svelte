@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { t } from '$lib/i18n';
-	import VideoCard from '$lib/components/VideoCard.svelte';
-	import LiveInterviewBanner from '$lib/components/LiveInterviewBanner.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import VideoCard from '#lib/components/VideoCard.svelte';
+	import LiveInterviewBanner from '#lib/components/LiveInterviewBanner.svelte';
 
 	let { data }: { data: PageData } = $props();
 

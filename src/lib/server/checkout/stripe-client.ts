@@ -1,5 +1,5 @@
 import Stripe from 'stripe';
-import { env } from '$env/dynamic/private';
+import { STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET } from '$app/env/private';
 
 // The single point where the BFF instantiates the Stripe SDK. The secret key is
 // server-only. Cached at module scope: the client is a stateless HTTPS wrapper, so
@@ -7,7 +7,7 @@ import { env } from '$env/dynamic/private';
 let client: Stripe | null = null;
 
 export function createStripe(): Stripe {
-	const key = env.STRIPE_SECRET_KEY;
+	const key = STRIPE_SECRET_KEY;
 	if (!key) {
 		throw new Error('STRIPE_SECRET_KEY is not set (see .env.example).');
 	}
@@ -22,7 +22,7 @@ export function createStripe(): Stripe {
 // endpoint's secret. A missing secret is a misconfiguration, so fail loud rather than
 // accept unverifiable events.
 export function stripeWebhookSecret(): string {
-	const secret = env.STRIPE_WEBHOOK_SECRET;
+	const secret = STRIPE_WEBHOOK_SECRET;
 	if (!secret) {
 		throw new Error('STRIPE_WEBHOOK_SECRET is not set (see .env.example).');
 	}

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import type { Locale } from '$lib/i18n/locales';
+	import { t } from '#lib/i18n/index.ts';
+	import type { Locale } from '#lib/i18n/locales.ts';
 
 	let { locale }: { locale: Locale } = $props();
 

@@ -8,7 +8,7 @@
 // superuser-only via the admin, same posture as `books`/`banners`/`events`. The
 // owner curates it by hand — one record per video holding the bare YouTube
 // `video_id` (no full URLs, so the watch + thumbnail URLs derive trivially in
-// `$lib/youtube`). New videos default to hidden (`active = false`) so a
+// `#lib/youtube`). New videos default to hidden (`active = false`) so a
 // half-entered record never shows publicly.
 //
 // Localizable copy (`title`, `description`) lives in unsuffixed base columns

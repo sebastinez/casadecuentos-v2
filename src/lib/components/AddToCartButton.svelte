@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { page } from '$app/state';
-	import { cart } from '$lib/cart/cart.svelte';
-	import { announcer } from '$lib/a11y/announcer.svelte';
-	import { t } from '$lib/i18n';
+	import { cart } from '#lib/cart/cart.svelte.ts';
+	import { announcer } from '#lib/a11y/announcer.svelte.ts';
+	import { t } from '#lib/i18n/index.ts';
 
 	// Shared add-to-cart control for the PDP and the listing grid. The only
 	// differences between the two surfaces are `qty` (the PDP feeds its stepper

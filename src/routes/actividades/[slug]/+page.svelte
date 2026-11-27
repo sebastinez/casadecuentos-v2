@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { PageData, ActionData } from './$types';
 	import { enhance } from '$app/forms';
-	import { t, localizedField, localizeHref } from '$lib/i18n';
-	import { formatEventDate } from '$lib/datetime';
-	import EventMap from '$lib/components/EventMap.svelte';
+	import { t, localizedField, localizeHref } from '#lib/i18n/index.ts';
+	import { formatEventDate } from '#lib/datetime.ts';
+	import EventMap from '#lib/components/EventMap.svelte';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 

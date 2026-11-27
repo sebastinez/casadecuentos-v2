@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
-import { createPocketBase } from '$lib/server/pocketbase';
-import type { ShippingRate, Urgency } from '$lib/shipping';
+import { createPocketBase } from '#lib/server/pocketbase.ts';
+import type { ShippingRate, Urgency } from '#lib/shipping.ts';
 
 // The cart itself is client-only (localStorage), but the shipping rate table is
 // public config, so it's loaded once here on page load and handed to the cart

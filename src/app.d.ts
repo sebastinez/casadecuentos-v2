@@ -15,10 +15,10 @@ declare global {
 		// Active locale, resolved from the URL prefix (`/es/…` | `/de/…`) in
 		// `hooks.server.ts` and surfaced to every load/page via `+layout.server.ts`.
 		interface Locals {
-			locale: import('$lib/i18n').Locale;
+			locale: import('#lib/i18n/index.ts').Locale;
 		}
 		interface PageData {
-			locale: import('$lib/i18n').Locale;
+			locale: import('#lib/i18n/index.ts').Locale;
 		}
 		// interface PageState {}
 		// interface Platform {}

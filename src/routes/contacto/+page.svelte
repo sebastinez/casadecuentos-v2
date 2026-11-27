@@ -2,8 +2,8 @@
 	import type { ActionData } from './$types';
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
-	import { t } from '$lib/i18n';
-	import { site } from '$lib/site';
+	import { t } from '#lib/i18n/index.ts';
+	import { site } from '#lib/site.ts';
 
 	let { form }: { form: ActionData } = $props();
 

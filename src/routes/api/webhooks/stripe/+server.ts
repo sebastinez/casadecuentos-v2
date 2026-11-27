@@ -1,9 +1,9 @@
 import type { RequestHandler } from './$types';
-import { createAdminPocketBase } from '$lib/server/pocketbase';
-import { createStripe, stripeWebhookSecret } from '$lib/server/checkout/stripe-client';
-import { handleStripeWebhook } from '$lib/server/checkout/webhook';
-import { createOrdersPort, createStockPort } from '$lib/server/checkout/fulfillment-pb';
-import { createMailTransport } from '$lib/server/mail';
+import { createAdminPocketBase } from '#lib/server/pocketbase.ts';
+import { createStripe, stripeWebhookSecret } from '#lib/server/checkout/stripe-client.ts';
+import { handleStripeWebhook } from '#lib/server/checkout/webhook.ts';
+import { createOrdersPort, createStockPort } from '#lib/server/checkout/fulfillment-pb.ts';
+import { createMailTransport } from '#lib/server/mail/index.ts';
 
 // The Stripe payment webhook — the *only* source of truth that flips an order to
 // `paid`. The success redirect is never trusted. This route is a thin shell: it

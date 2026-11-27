@@ -1,14 +1,14 @@
 import type { PageServerLoad, Actions } from './$types';
 import { error, fail } from '@sveltejs/kit';
-import { createPocketBase, createAdminPocketBase } from '$lib/server/pocketbase';
-import { getEventBySlug } from '$lib/server/events';
+import { createPocketBase, createAdminPocketBase } from '#lib/server/pocketbase.ts';
+import { getEventBySlug } from '#lib/server/events.ts';
 import {
 	createMailTransport,
 	rsvpConfirmationEmail,
 	rsvpNotificationEmail
-} from '$lib/server/mail';
-import { localizedField, DEFAULT_LOCALE, LOCALES, localeFromPathname } from '$lib/i18n';
-import { site } from '$lib/site';
+} from '#lib/server/mail/index.ts';
+import { localizedField, DEFAULT_LOCALE, LOCALES, localeFromPathname } from '#lib/i18n/index.ts';
+import { site } from '#lib/site.ts';
 
 // Event detail load: one event by slug (404 on miss). `canonicalUrl` carries the
 // active locale prefix (per-locale indexing) and `alternates` advertises the sibling

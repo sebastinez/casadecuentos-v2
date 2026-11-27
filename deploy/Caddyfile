@@ -6,7 +6,7 @@
 # box, so the live store can stay on Shopify at the apex. Each subdomain's cert
 # issues independently via HTTP-01 — the apex does NOT need to point here.
 # To GO LIVE later: point casadecuentos.ch + www A/AAAA at this box, uncomment
-# the apex/www blocks at the bottom, switch ORIGIN to https://casadecuentos.ch,
+# the apex/www blocks at the bottom, set paths.origin in vite.config.ts,
 # and reload.
 {
 	email me@sebastinez.dev

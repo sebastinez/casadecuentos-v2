@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { t, localizedField, localizeHref } from '$lib/i18n';
-	import { AGE_BANDS } from '$lib/age-bands';
+	import { t, localizedField, localizeHref } from '#lib/i18n/index.ts';
+	import { AGE_BANDS } from '#lib/age-bands.ts';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
-	import AddToCartButton from '$lib/components/AddToCartButton.svelte';
+	import AddToCartButton from '#lib/components/AddToCartButton.svelte';
 
 	let { data }: { data: PageData } = $props();
 

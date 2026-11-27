@@ -5,7 +5,7 @@ import {
 	type FulfillmentDeps,
 	type FulfillmentOrder
 } from './fulfillment';
-import type { MailMessage } from '$lib/server/mail';
+import type { MailMessage } from '#lib/server/mail/index.ts';
 
 // A stateful fake `orders` port. Crucially, `markPaid` *mutates* the stored
 // order so a second `getById` reflects the flip — that is what makes the

@@ -1,4 +1,4 @@
-import { t, DEFAULT_LOCALE, type Locale } from '$lib/i18n';
+import { t, DEFAULT_LOCALE, type Locale } from '#lib/i18n/index.ts';
 import type { MailMessage } from './transport';
 
 // Pure builder for the contact-message email sent TO the owner. No I/O and no

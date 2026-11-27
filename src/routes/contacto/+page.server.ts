@@ -1,9 +1,9 @@
 import type { Actions } from './$types';
 import { fail } from '@sveltejs/kit';
-import { createAdminPocketBase } from '$lib/server/pocketbase';
-import { createMailTransport, contactMessageEmail } from '$lib/server/mail';
-import { createRateLimiter } from '$lib/server/rate-limit';
-import { site } from '$lib/site';
+import { createAdminPocketBase } from '#lib/server/pocketbase.ts';
+import { createMailTransport, contactMessageEmail } from '#lib/server/mail/index.ts';
+import { createRateLimiter } from '#lib/server/rate-limit.ts';
+import { site } from '#lib/site.ts';
 
 // Basic email shape check — enough to reject obvious typos before we store/send.
 // Not RFC-exhaustive on purpose; Resend is the real validator.

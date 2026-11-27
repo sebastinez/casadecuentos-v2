@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { t, localizedField } from '$lib/i18n';
-	import { formatPublishedDate } from '$lib/datetime';
-	import type { VideoRecord } from '$lib/server/videos';
+	import { t, localizedField } from '#lib/i18n/index.ts';
+	import { formatPublishedDate } from '#lib/datetime.ts';
+	import type { VideoRecord } from '#lib/server/videos.ts';
 
 	let { video }: { video: VideoRecord } = $props();
 

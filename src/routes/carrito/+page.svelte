@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { cart } from '$lib/cart/cart.svelte';
-	import type { CartBook } from '$lib/server/catalog';
-	import { shippingCost, totalWeightGrams, type Urgency } from '$lib/shipping';
+	import { cart } from '#lib/cart/cart.svelte.ts';
+	import type { CartBook } from '#lib/server/catalog.ts';
+	import { shippingCost, totalWeightGrams, type Urgency } from '#lib/shipping.ts';
 	import {
 		emptyShippingAddress,
 		validateShippingAddress,
 		MAX_ADDRESS_FIELD_LENGTH,
 		type ShippingAddressField
-	} from '$lib/shipping-address';
-	import { t, localizeHref } from '$lib/i18n';
+	} from '#lib/shipping-address.ts';
+	import { t, localizeHref } from '#lib/i18n/index.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -100,7 +100,7 @@
 	// fixes problems before paying, not after.
 	let address = $state(emptyShippingAddress());
 
-	// The same pure rules the BFF enforces (`$lib/shipping-address`) — this is only
+	// The same pure rules the BFF enforces (`#lib/shipping-address.ts`) — this is only
 	// the live feedback; the server re-validates and has the last word.
 	const addressErrors = $derived(validateShippingAddress(address));
 

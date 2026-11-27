@@ -1,5 +1,5 @@
-import type { CartItem } from '$lib/cart/cart';
-import { totalWeightGrams, type Urgency } from '$lib/shipping';
+import type { CartItem } from '#lib/cart/cart.ts';
+import { totalWeightGrams, type Urgency } from '#lib/shipping.ts';
 
 // The security-critical entry to payment. Given the cart's *ids + quantities* only,
 // builds the authoritative order — price and stock are read from a catalog port,

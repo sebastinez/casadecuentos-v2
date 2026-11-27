@@ -1,15 +1,15 @@
 <script lang="ts">
 	import './layout.css';
-	import favicon from '$lib/assets/favicon.ico';
-	import logo from '$lib/assets/logo.webp';
-	import { t, localizeHref } from '$lib/i18n';
-	import { site } from '$lib/site';
-	import HeaderSearch from '$lib/components/HeaderSearch.svelte';
-	import CartIcon from '$lib/components/CartIcon.svelte';
-	import MobileNav from '$lib/components/MobileNav.svelte';
-	import LocaleSwitcher from '$lib/components/LocaleSwitcher.svelte';
-	import NewsletterSignup from '$lib/components/NewsletterSignup.svelte';
-	import { announcer } from '$lib/a11y/announcer.svelte';
+	import favicon from '#lib/assets/favicon.ico';
+	import logo from '#lib/assets/logo.webp';
+	import { t, localizeHref } from '#lib/i18n/index.ts';
+	import { site } from '#lib/site.ts';
+	import HeaderSearch from '#lib/components/HeaderSearch.svelte';
+	import CartIcon from '#lib/components/CartIcon.svelte';
+	import MobileNav from '#lib/components/MobileNav.svelte';
+	import LocaleSwitcher from '#lib/components/LocaleSwitcher.svelte';
+	import NewsletterSignup from '#lib/components/NewsletterSignup.svelte';
+	import { announcer } from '#lib/a11y/announcer.svelte.ts';
 
 	let { children, data } = $props();
 

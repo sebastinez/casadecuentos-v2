@@ -1,4 +1,4 @@
-// The delivery address, the pure core. Outside `$lib/server` on purpose: the cart
+// The delivery address, the pure core. Outside `#lib/server` on purpose: the cart
 // page (client) validates with exactly the same rules the checkout BFF (server)
 // enforces, so the customer never gets past a form the server would reject — and
 // the server never trusts that the form ran. Framework- and side-effect-free,

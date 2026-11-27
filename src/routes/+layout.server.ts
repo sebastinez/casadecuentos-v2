@@ -1,5 +1,5 @@
 import type { LayoutServerLoad } from './$types';
-import { DEFAULT_LOCALE, localeFromPathname } from '$lib/i18n';
+import { DEFAULT_LOCALE, localeFromPathname } from '#lib/i18n/index.ts';
 
 // Surface the active locale to every page and component via `page.data.locale`, so
 // leaf components read it from `$app/state` rather than having it prop-drilled.

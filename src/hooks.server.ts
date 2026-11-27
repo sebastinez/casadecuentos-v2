@@ -1,5 +1,13 @@
-import { redirect, type Handle } from '@sveltejs/kit';
-import { DEFAULT_LOCALE, LOCALES, isLocale, localeFromPathname, type Locale } from '$lib/i18n';
+import { redirect } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
+
+import {
+	DEFAULT_LOCALE,
+	LOCALES,
+	isLocale,
+	localeFromPathname,
+	type Locale
+} from '#lib/i18n/index.ts';
 
 const LOCALE_COOKIE = 'locale';
 

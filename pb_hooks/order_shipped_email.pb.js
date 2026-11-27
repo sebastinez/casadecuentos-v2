@@ -3,7 +3,7 @@
 // Email the customer when their order ships.
 //
 // Runs inside PocketBase's Goja JS runtime, NOT SvelteKit: there is no access to
-// `$lib/server/mail` or the i18n layer, so the Spanish copy and the Resend POST are
+// `#lib/server/mail/index.ts` or the i18n layer, so the Spanish copy and the Resend POST are
 // inlined here — the same minimal api.resend.com POST as `src/lib/server/mail/index.ts`,
 // expressed with `$http.send` instead of `fetch`.
 //

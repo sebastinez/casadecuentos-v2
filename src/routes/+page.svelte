@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { t, localizedField, localizeHref } from '$lib/i18n';
-	import HeroCarousel from '$lib/components/HeroCarousel.svelte';
+	import { t, localizedField, localizeHref } from '#lib/i18n/index.ts';
+	import HeroCarousel from '#lib/components/HeroCarousel.svelte';
 
 	let { data }: { data: PageData } = $props();
 

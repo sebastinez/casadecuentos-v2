@@ -3,7 +3,7 @@
 	// fallback); this template is locale-agnostic. The copy must accurately name
 	// the real data processors (PRD): Stripe, Resend, Hetzner, PocketBase.
 	import { page } from '$app/state';
-	import { t, getLegalPage } from '$lib/i18n';
+	import { t, getLegalPage } from '#lib/i18n/index.ts';
 
 	const locale = $derived(page.data.locale);
 	const content = $derived(getLegalPage('privacy', locale));

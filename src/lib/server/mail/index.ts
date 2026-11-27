@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { RESEND_API_KEY, MAIL_FROM } from '$app/env/private';
 import type { MailMessage, MailTransport } from './transport';
 
 export type { MailMessage, MailTransport } from './transport';
@@ -49,8 +49,8 @@ const logTransport: MailTransport = {
 // Real Resend when both the key and a from-address are configured, otherwise the
 // logging fallback. Resolved per call (the webhook builds its deps fresh each request).
 export function createMailTransport(): MailTransport {
-	const apiKey = env.RESEND_API_KEY;
-	const from = env.MAIL_FROM;
+	const apiKey = RESEND_API_KEY;
+	const from = MAIL_FROM;
 	if (apiKey && from) {
 		return resendTransport(apiKey, from);
 	}

@@ -1,10 +1,10 @@
 import { canTransition, type OrderStatus } from './order-state';
-import { site } from '$lib/site';
-import { DEFAULT_LOCALE, type Locale } from '$lib/i18n';
-import { parseUrgency, type Urgency } from '$lib/shipping';
+import { site } from '#lib/site.ts';
+import { DEFAULT_LOCALE, type Locale } from '#lib/i18n/index.ts';
+import { parseUrgency, type Urgency } from '#lib/shipping.ts';
 import type { OrderLine } from './order';
-import type { MailTransport } from '$lib/server/mail';
-import { orderConfirmationEmail } from '$lib/server/mail';
+import type { MailTransport } from '#lib/server/mail/index.ts';
+import { orderConfirmationEmail } from '#lib/server/mail/index.ts';
 
 // Payment fulfilment: the business logic the Stripe webhook runs once payment is
 // confirmed. Stripe-agnostic and port-injected (webhook.ts normalizes the event;

@@ -1,8 +1,12 @@
 <script lang="ts">
-	import { createCatalogIndex, searchCatalog, type SearchEntry } from '$lib/search/catalog-index';
+	import {
+		createCatalogIndex,
+		searchCatalog,
+		type SearchEntry
+	} from '#lib/search/catalog-index.ts';
 	import { page } from '$app/state';
-	import { portal } from '$lib/actions/portal';
-	import { t, localizeHref } from '$lib/i18n';
+	import { portal } from '#lib/actions/portal.ts';
+	import { t, localizeHref } from '#lib/i18n/index.ts';
 
 	const locale = $derived(page.data.locale);
 

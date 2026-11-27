@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { t, getAboutContent } from '$lib/i18n';
+	import { t, getAboutContent } from '#lib/i18n/index.ts';
 	// `?enhanced` emits a responsive, multi-format picture (AVIF/webp + the listed
 	// widths) with intrinsic dimensions baked in. The source is ~4000×6000, so we
 	// pin widths to the actual render slot (≤480px CSS, ×2 for retina) instead of
 	// letting the plugin ship multi-megabyte halvings of the original.
-	import euge from '$lib/assets/euge.webp?enhanced&w=480;960;1440';
+	import euge from '#lib/assets/euge.webp?enhanced&w=480;960;1440';
 
 	const locale = $derived(page.data.locale);
 	const about = $derived(getAboutContent(locale));

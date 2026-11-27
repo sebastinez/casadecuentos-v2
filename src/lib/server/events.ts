@@ -1,9 +1,9 @@
 import type PocketBase from 'pocketbase';
 import { ClientResponseError } from 'pocketbase';
-import { zurichToday } from '$lib/datetime';
+import { zurichToday } from '#lib/datetime.ts';
 
 // Event reads. Thin read-wrappers over PocketBase; the bug-prone civil-date logic
-// lives in the pure, unit-tested `$lib/datetime`. Events carry no images, so nothing
+// lives in the pure, unit-tested `#lib/datetime.ts`. Events carry no images, so nothing
 // here mints file URLs.
 
 // An event as the listing/detail pages consume it. `title`/`description` are

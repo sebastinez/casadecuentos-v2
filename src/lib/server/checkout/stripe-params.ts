@@ -1,6 +1,6 @@
 import type Stripe from 'stripe';
-import { DEFAULT_LOCALE, type Locale } from '$lib/i18n';
-import type { ShippingAddress } from '$lib/shipping-address';
+import { DEFAULT_LOCALE, type Locale } from '#lib/i18n/index.ts';
+import type { ShippingAddress } from '#lib/shipping-address.ts';
 import type { BuiltOrder } from './order';
 
 // Pure mapping from a validated `BuiltOrder` to the params for a hosted Stripe

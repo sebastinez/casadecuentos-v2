@@ -1,5 +1,5 @@
-import { t, DEFAULT_LOCALE, type Locale } from '$lib/i18n';
-import { formatEventDate } from '$lib/datetime';
+import { t, DEFAULT_LOCALE, type Locale } from '#lib/i18n/index.ts';
+import { formatEventDate } from '#lib/datetime.ts';
 import { brandedEmailHtml, brandedEmailText, type BrandedEmail } from './layout';
 import type { MailMessage } from './transport';
 

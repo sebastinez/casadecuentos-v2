@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { cart } from '$lib/cart/cart.svelte';
-	import { t, localizeHref } from '$lib/i18n';
+	import { cart } from '#lib/cart/cart.svelte.ts';
+	import { t, localizeHref } from '#lib/i18n/index.ts';
 
 	const locale = $derived(page.data.locale);
 

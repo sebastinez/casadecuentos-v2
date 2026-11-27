@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { buildOrder, CheckoutError, type AuthoritativeBook, type CatalogPort } from './order';
-import type { CartItem } from '$lib/cart/cart';
+import type { CartItem } from '#lib/cart/cart.ts';
 
 // Stubbed catalog port — the "stubbed catalog port" the PRD's price-integrity
 // test mandates. Resolves only the ids it was seeded with (an id it doesn't

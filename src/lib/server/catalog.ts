@@ -1,6 +1,6 @@
 import type PocketBase from 'pocketbase';
 import { ClientResponseError, type ListResult } from 'pocketbase';
-import type { SearchEntry } from '$lib/search/catalog-index';
+import type { SearchEntry } from '#lib/search/catalog-index.ts';
 
 // Also drives the listing's page index. Passed explicitly because PocketBase
 // defaults `perPage` to 30.

@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
-import { createPocketBase } from '$lib/server/pocketbase';
-import { listBanners, listFeaturedBooks } from '$lib/server/content';
+import { createPocketBase } from '#lib/server/pocketbase.ts';
+import { listBanners, listFeaturedBooks } from '#lib/server/content.ts';
 
 // Landing-page load: the hero carousel + featured promo banners come from the
 // `banners` collection (split by placement), and the curated strip from

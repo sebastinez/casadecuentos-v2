@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE, type Locale } from './locales';
-import { site } from '$lib/site';
+import { site } from '#lib/site.ts';
 
 // Owned body copy for the static legal pages (privacy, terms, shipping). Same
 // status as `about-content` and the localizable record fields: editorial prose,

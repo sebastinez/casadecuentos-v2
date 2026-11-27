@@ -1,11 +1,11 @@
-import { json, error } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { createAdminPocketBase } from '$lib/server/pocketbase';
-import { createStripe } from '$lib/server/checkout/stripe-client';
-import { startCheckout, CheckoutError } from '$lib/server/checkout';
-import { parseCart } from '$lib/cart/cart';
-import { parseUrgency } from '$lib/shipping';
-import { parseShippingAddress, validateShippingAddress } from '$lib/shipping-address';
+import { createAdminPocketBase } from '#lib/server/pocketbase.ts';
+import { createStripe } from '#lib/server/checkout/stripe-client.ts';
+import { startCheckout, CheckoutError } from '#lib/server/checkout/index.ts';
+import { parseCart } from '#lib/cart/cart.ts';
+import { parseUrgency } from '#lib/shipping.ts';
+import { parseShippingAddress, validateShippingAddress } from '#lib/shipping-address.ts';
 
 // Initiates checkout: takes the cart's book ids + quantities, builds a server-
 // authoritative order, creates a `pending` order + Stripe session, and returns
@@ -41,7 +41,7 @@ export const POST: RequestHandler = async ({ request, url, locals }) => {
 	const shippingAddress = parseShippingAddress((body as { address?: unknown })?.address);
 	const invalidFields = validateShippingAddress(shippingAddress);
 	if (invalidFields.length > 0) {
-		throw error(400, { message: 'invalid_address', fields: invalidFields } as App.Error);
+		throw error(400, 'invalid_address', { fields: invalidFields });
 	}
 
 	const pb = await createAdminPocketBase();
@@ -58,12 +58,12 @@ export const POST: RequestHandler = async ({ request, url, locals }) => {
 				locale: locals.locale
 			}
 		);
-		return json({ url: checkoutUrl });
+		return Response.json({ url: checkoutUrl });
 	} catch (err) {
 		// Expected, customer-facing failures: surface the code + offending ids so
 		// the cart can name the problem line. Anything else is a real fault → 500.
 		if (err instanceof CheckoutError) {
-			throw error(400, { message: err.code, bookIds: err.bookIds } as App.Error);
+			throw error(400, err.code, { bookIds: err.bookIds });
 		}
 		throw err;
 	}

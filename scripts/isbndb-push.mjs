@@ -137,7 +137,10 @@ function validate(isbn, p) {
 	// Editor (HTML) field: count only visible text, so "<p></p>" is still empty.
 	const descText =
 		typeof p.description_es === 'string'
-			? p.description_es.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim()
+			? p.description_es
+					.replace(/<[^>]*>/g, '')
+					.replace(/&nbsp;/g, ' ')
+					.trim()
 			: '';
 	if (!descText) problems.push('description_es is empty; write a description');
 	for (const field of ['format_es', 'book_size']) {
@@ -309,9 +312,10 @@ for (const { isbn, p, publisher, language } of toCreate) {
 		created++;
 		console.log(`~ created ${p.slug}`);
 	} catch (e) {
-		const fieldErrors = e?.response?.data && Object.keys(e.response.data).length
-			? ` ${JSON.stringify(e.response.data)}`
-			: '';
+		const fieldErrors =
+			e?.response?.data && Object.keys(e.response.data).length
+				? ` ${JSON.stringify(e.response.data)}`
+				: '';
 		failed.push(`  ${isbn} "${p.title}" — ${e.message}${fieldErrors}`);
 		console.log(`    ! create FAILED for ${p.slug} (${e.message})${fieldErrors}`);
 	}

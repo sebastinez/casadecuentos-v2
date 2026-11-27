@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { buildSessionParams, toMinorUnits } from './stripe-params';
-import type { ShippingAddress } from '$lib/shipping-address';
+import type { ShippingAddress } from '#lib/shipping-address.ts';
 import type { BuiltOrder } from './order';
 
 describe('toMinorUnits', () => {

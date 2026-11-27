@@ -1,12 +1,17 @@
 import PocketBase from 'pocketbase';
-import { env } from '$env/dynamic/private';
+
+import {
+	POCKETBASE_URL,
+	POCKETBASE_ADMIN_EMAIL,
+	POCKETBASE_ADMIN_PASSWORD
+} from '$app/env/private';
 
 // The single point where the BFF instantiates a PocketBase client. Living under
-// `$lib/server` means SvelteKit will refuse to bundle it into client code — the
+// `#lib/server` means SvelteKit will refuse to bundle it into client code — the
 // browser can never reach PocketBase directly. A fresh instance per call keeps
 // request-scoped auth state from leaking between requests.
 export function createPocketBase(): PocketBase {
-	const url = env.POCKETBASE_URL;
+	const url = POCKETBASE_URL;
 	if (!url) {
 		throw new Error('POCKETBASE_URL is not set (see .env.example).');
 	}
@@ -25,12 +30,12 @@ export function createPocketBase(): PocketBase {
 let adminClient: PocketBase | null = null;
 
 export async function createAdminPocketBase(): Promise<PocketBase> {
-	const url = env.POCKETBASE_URL;
+	const url = POCKETBASE_URL;
 	if (!url) {
 		throw new Error('POCKETBASE_URL is not set (see .env.example).');
 	}
-	const email = env.POCKETBASE_ADMIN_EMAIL;
-	const password = env.POCKETBASE_ADMIN_PASSWORD;
+	const email = POCKETBASE_ADMIN_EMAIL;
+	const password = POCKETBASE_ADMIN_PASSWORD;
 	if (!email || !password) {
 		throw new Error(
 			'POCKETBASE_ADMIN_EMAIL / POCKETBASE_ADMIN_PASSWORD are not set (see .env.example).'
