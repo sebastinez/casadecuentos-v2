@@ -211,9 +211,18 @@
 				{#if book.author}
 					<p class="text-sm text-gray-600">{book.author}</p>
 				{/if}
-				<div class="mt-auto flex items-center justify-between gap-2 pt-3">
+				<!-- Mobile's 2-col grid is too narrow for price + button side by side, so
+				     they stack (button full-width under the price); from `sm` up they sit
+				     inline as before. -->
+				<div
+					class="mt-auto flex flex-col items-start gap-2 pt-3 sm:flex-row sm:items-center sm:justify-between"
+				>
 					<span class="font-semibold text-terracotta-700">{priceFmt.format(book.price)}</span>
-					<AddToCartButton book={{ id: book.id, stock: book.stock }} compact />
+					<AddToCartButton
+						book={{ id: book.id, stock: book.stock }}
+						compact
+						class="w-full sm:w-auto"
+					/>
 				</div>
 			</li>
 		{/each}
