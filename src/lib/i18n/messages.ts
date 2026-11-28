@@ -121,6 +121,8 @@ export const messages: Record<Locale, Record<string, string>> = {
 		'cart.deliverySpeed': 'Velocidad de entrega',
 		'cart.delivery.economy': 'Económico (2–3 días hábiles)',
 		'cart.delivery.priority': 'Prioritario (1 día hábil)',
+		'cart.delivery.paused':
+			'Los envíos están pausados temporalmente: los pedidos nuevos se enviarán a partir del {date}.',
 		'cart.shippingUnavailable': 'Se calcula al finalizar la compra',
 		'cart.loading': 'Cargando…',
 		'cart.error': 'No se pudo cargar el carrito.',
@@ -393,6 +395,8 @@ export const messages: Record<Locale, Record<string, string>> = {
 		'cart.deliverySpeed': 'Liefergeschwindigkeit',
 		'cart.delivery.economy': 'Standard (2–3 Werktage)',
 		'cart.delivery.priority': 'Express (1 Werktag)',
+		'cart.delivery.paused':
+			'Der Versand ist vorübergehend pausiert: Neue Bestellungen werden ab dem {date} verschickt.',
 		'cart.shippingUnavailable': 'Wird beim Bezahlvorgang berechnet',
 		'cart.loading': 'Wird geladen…',
 		'cart.error': 'Der Warenkorb konnte nicht geladen werden.',

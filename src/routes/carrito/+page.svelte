@@ -10,6 +10,7 @@
 		type ShippingAddressField
 	} from '#lib/shipping-address.ts';
 	import { t, localizeHref } from '#lib/i18n/index.ts';
+	import { formatPublishedDate } from '#lib/datetime.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -316,6 +317,19 @@
 		<legend class="mb-2 text-sm font-medium text-gray-700">
 			{t('cart.deliverySpeed', locale)}
 		</legend>
+		{#if data.deliveriesPausedUntil}
+			<!-- Owner-set pause (settings.debounce_deliveries): orders still go through,
+			     but won't ship before this date — say so before the customer pays. -->
+			<p
+				role="note"
+				class="mb-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800"
+			>
+				{t('cart.delivery.paused', locale).replace(
+					'{date}',
+					formatPublishedDate(data.deliveriesPausedUntil, locale)
+				)}
+			</p>
+		{/if}
 		<div class="flex flex-col gap-2">
 			<label class="flex items-center gap-2 text-sm">
 				<input
