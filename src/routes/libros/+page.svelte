@@ -124,9 +124,9 @@
 			<select name="genre" class="rounded-md border border-gray-300 px-3 py-2">
 				<option value="" selected={f.genre === ''}>{t('filter.all', locale)}</option>
 				{#each data.facets.genres as g (g.id)}
-					<option value={g.slug} selected={f.genre === g.slug}
-						>{localizedField(g, 'name', locale)}</option
-					>
+					<option value={g.slug} selected={f.genre === g.slug}>
+						{localizedField(g, 'name', locale)}
+					</option>
 				{/each}
 			</select>
 		</label>
@@ -146,9 +146,9 @@
 			<select name="language" class="rounded-md border border-gray-300 px-3 py-2">
 				<option value="" selected={f.language === ''}>{t('filter.all', locale)}</option>
 				{#each data.facets.languages as l (l.id)}
-					<option value={l.slug} selected={f.language === l.slug}
-						>{localizedField(l, 'name', locale)}</option
-					>
+					<option value={l.slug} selected={f.language === l.slug}>
+						{localizedField(l, 'name', locale)}
+					</option>
 				{/each}
 			</select>
 		</label>
@@ -175,9 +175,9 @@
 				{t('filter.apply', locale)}
 			</button>
 			{#if hasFilters}
-				<a href={localizeHref('/libros', locale)} class="text-sm text-gray-600 hover:underline"
-					>{t('filter.clear', locale)}</a
-				>
+				<a href={localizeHref('/libros', locale)} class="text-sm text-gray-600 hover:underline">
+					{t('filter.clear', locale)}
+				</a>
 			{/if}
 		</div>
 	</form>
@@ -204,9 +204,9 @@
 					/>
 				</a>
 				<h2 class="font-medium">
-					<a href={localizeHref(`/libros/${book.slug}`, locale)} class="hover:underline"
-						>{book.title}</a
-					>
+					<a href={localizeHref(`/libros/${book.slug}`, locale)} class="hover:underline">
+						{book.title}
+					</a>
 				</h2>
 				{#if book.author}
 					<p class="text-sm text-gray-600">{book.author}</p>

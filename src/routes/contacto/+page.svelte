@@ -127,9 +127,9 @@
 			<div class="flex gap-2">
 				<dt class="font-medium text-gray-500">{t('contact.instagramLabel', locale)}:</dt>
 				<dd>
-					<a href={site.instagramUrl} class="hover:underline" rel="noopener" target="_blank"
-						>{site.instagram}</a
-					>
+					<a href={site.instagramUrl} class="hover:underline" rel="noopener" target="_blank">
+						{site.instagram}
+					</a>
 				</dd>
 			</div>
 		</dl>

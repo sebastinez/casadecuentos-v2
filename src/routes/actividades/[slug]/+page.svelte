@@ -55,9 +55,9 @@
 
 <article class="flex flex-col gap-8">
 	<header>
-		<a href={localizeHref('/actividades', locale)} class="text-sm text-gray-600 hover:underline"
-			>← {t('event.backTolist', locale)}</a
-		>
+		<a href={localizeHref('/actividades', locale)} class="text-sm text-gray-600 hover:underline">
+			← {t('event.backTolist', locale)}
+		</a>
 		<h1 class="mt-2 text-2xl font-semibold">{title}</h1>
 		<dl class="mt-3 flex flex-col gap-2 text-sm text-gray-700">
 			<div class="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
@@ -185,9 +185,10 @@
 					/>
 				</label>
 				<label class="flex flex-col gap-1 text-sm sm:col-span-2">
-					<span class="text-gray-500"
-						>{t('rsvp.favoriteBooks', locale)} {t('rsvp.optional', locale)}</span
-					>
+					<span class="text-gray-500">
+						{t('rsvp.favoriteBooks', locale)}
+						{t('rsvp.optional', locale)}
+					</span>
 					<input
 						type="text"
 						name="favorite_books"
@@ -196,9 +197,10 @@
 					/>
 				</label>
 				<label class="flex flex-col gap-1 text-sm sm:col-span-2">
-					<span class="text-gray-500"
-						>{t('rsvp.comments', locale)} {t('rsvp.optional', locale)}</span
-					>
+					<span class="text-gray-500">
+						{t('rsvp.comments', locale)}
+						{t('rsvp.optional', locale)}
+					</span>
 					<textarea
 						name="comments"
 						rows="3"

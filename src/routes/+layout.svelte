@@ -54,9 +54,9 @@
 				<ul class="hidden items-center gap-4 text-sm md:flex">
 					{#each nav as item (item.href)}
 						<li>
-							<a href={item.href} class="text-gray-700 hover:text-terracotta-700 hover:underline"
-								>{item.label}</a
-							>
+							<a href={item.href} class="text-gray-700 hover:text-terracotta-700 hover:underline">
+								{item.label}
+							</a>
 						</li>
 					{/each}
 				</ul>

@@ -313,8 +313,9 @@
 
 	<!-- Delivery speed: the customer picks a tier; shipping recomputes live. -->
 	<fieldset class="mt-6 border-t border-gray-100 pt-4">
-		<legend class="mb-2 text-sm font-medium text-gray-700">{t('cart.deliverySpeed', locale)}</legend
-		>
+		<legend class="mb-2 text-sm font-medium text-gray-700">
+			{t('cart.deliverySpeed', locale)}
+		</legend>
 		<div class="flex flex-col gap-2">
 			<label class="flex items-center gap-2 text-sm">
 				<input
