@@ -10,44 +10,27 @@
 // GOTCHA: each hook handler runs in an ISOLATED VM and cannot see module-level
 // `const`/`function` declarations from this file's outer scope — referencing one
 // throws `ReferenceError` (a 400 on the owner's save without the try/catch below). So
-// everything each handler needs is defined INSIDE that handler. Only PocketBase
-// globals (`$http`, `$os`, `BadRequestError`, `toString`, `encodeURIComponent`)
-// cross the boundary.
+// everything each handler needs is defined INSIDE that handler. Only globals (`$http`,
+// `$os`, `toString`, `encodeURIComponent`) cross the boundary.
 //
-// Two hooks on the `orders` collection:
-//   1. onRecordUpdate (pre-commit) — reject a `→ shipped` transition with no tracking
-//      number, so the customer never gets a shipped email with no link.
-//   2. onRecordAfterUpdateSuccess (post-commit) — send the "your order shipped" email,
-//      but only on the actual paid → shipped transition (not every re-save of an
-//      already-shipped order).
+// Sends only on the actual transition into `shipped` (not every re-save of an
+// already-shipped order). The tracking number is optional: with one, the email links to
+// Swiss Post tracking; without one, it gives the estimate for the order's delivery speed.
+// The choice is made at the transition, so a number added later does NOT send a second email.
 //
-// The owner drives `paid → shipped` in the PocketBase admin; these hooks react.
-
-// Pre-commit guard: block shipping without a tracking number. Throwing aborts the
-// save before it commits, so no half-finished shipped order (and no post-commit fire)
-// can happen. Uses only globals, so it is safe in the isolated VM.
-onRecordUpdate((e) => {
-	const before = e.record.original().get('status');
-	const after = e.record.get('status');
-	const tracking = e.record.get('tracking_number');
-
-	if (before !== 'shipped' && after === 'shipped' && !tracking) {
-		throw new BadRequestError('No se puede marcar como enviado sin un número de seguimiento.');
-	}
-
-	e.next();
-}, 'orders');
+// The owner drives `paid → shipped` in the PocketBase admin; this hook reacts.
 
 // Post-commit send: the email only goes out once the DB write committed.
 onRecordAfterUpdateSuccess((e) => {
 	const before = e.record.original().get('status');
 	const after = e.record.get('status');
-	const tracking = e.record.get('tracking_number');
+	// Trimmed so a stray space in the admin field counts as "no tracking number".
+	const tracking = String(e.record.get('tracking_number') || '').trim();
 
 	// Transition detection, NOT "is shipped": without the original() compare, every
 	// later save of a shipped order (e.g. fixing the address) would re-send the email.
-	// Fire only on the edge into shipped, and only with a tracking number.
-	if (!(before !== 'shipped' && after === 'shipped') || !tracking) {
+	// Fire only on the edge into shipped.
+	if (!(before !== 'shipped' && after === 'shipped')) {
 		e.next();
 		return;
 	}
@@ -77,12 +60,10 @@ onRecordAfterUpdateSuccess((e) => {
 				.replace(/>/g, '&gt;')
 				.replace(/"/g, '&quot;');
 
-		// Swiss Post's documented customer-facing tracking URL (supersedes the older
-		// service.post.ch/ekp-web format). The only customer-visible link in the email
-		// — keep it correct and URL-encoded.
+		// Swiss Post's customer-facing tracking URL. Only used when there is a tracking
+		// number — keep it correct and URL-encoded.
 		const trackingUrl =
-			'https://www.swisspost.ch/swisspost-tracking?formattedParcelCodes=' +
-			encodeURIComponent(tracking);
+			'https://www.post.ch/swisspost-tracking?formattedParcelCodes=' + encodeURIComponent(tracking);
 
 		// Spanish copy, inlined because the i18n table can't reach the Goja runtime
 		// (consistent in tone with `email.confirm.*` in src/lib/i18n/messages.ts).
@@ -94,6 +75,14 @@ onRecordAfterUpdateSuccess((e) => {
 			' ha sido enviado con Swiss Post.';
 		const trackingLabel = 'Número de seguimiento';
 		const cta = 'Seguir mi envío';
+		// Shown instead of the tracking number and button when there is none. Follows the
+		// delivery speed the customer paid for; a missing value means economy, as in
+		// `parseUrgency` (src/lib/shipping.ts). Keep the times in step with
+		// `cart.delivery.*` in src/lib/i18n/messages.ts.
+		const estimate =
+			e.record.get('shipping_urgency') === 'priority'
+				? 'Lo recibirás en 1 día hábil.'
+				: 'Lo recibirás en 2–3 días hábiles.';
 		// Duplicated from `site.email` in src/lib/site.ts — the Goja runtime can't import it.
 		const contactEmail = 'info@casadecuentos.ch';
 		const help = 'Si tienes alguna pregunta, responde a este correo o escríbenos a';
@@ -103,13 +92,7 @@ onRecordAfterUpdateSuccess((e) => {
 			'\n\n' +
 			intro +
 			'\n\n' +
-			trackingLabel +
-			': ' +
-			tracking +
-			'\n' +
-			cta +
-			': ' +
-			trackingUrl +
+			(tracking ? trackingLabel + ': ' + tracking + '\n' + cta + ': ' + trackingUrl : estimate) +
 			'\n\n' +
 			help +
 			' ' +
@@ -133,6 +116,41 @@ onRecordAfterUpdateSuccess((e) => {
 		// Stable URL on the static-asset host (Caddy file_server, see deploy/Caddyfile);
 		// alt text carries the brand when the image is blocked.
 		const logoUrl = 'https://assets.casadecuentos.ch/logo.webp';
+
+		// What follows the intro: tracking number + button, or just the estimate.
+		const deliveryRows = tracking
+			? [
+					// Tracking number, in the same label/value shape as the RSVP detail rows
+					'<tr><td style="padding:24px 32px 0;">',
+					'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>',
+					'<td style="padding:10px 12px 10px 0;font-size:13px;line-height:1.5;color:' +
+						muted +
+						';vertical-align:top;white-space:nowrap;">' +
+						trackingLabel +
+						'</td>',
+					'<td style="padding:10px 0;font-size:15px;line-height:1.5;color:' +
+						ink +
+						';vertical-align:top;font-weight:700;">' +
+						esc(tracking) +
+						'</td>',
+					'</tr></table>',
+					'</td></tr>',
+					// The one action this email exists for.
+					'<tr><td style="padding:16px 32px 32px;">',
+					'<a href="' +
+						esc(trackingUrl) +
+						'" style="display:inline-block;background:' +
+						accent +
+						';color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:8px;font-size:15px;font-weight:700;">' +
+						cta +
+						'</a>',
+					'</td></tr>'
+				].join('\n')
+			: '<tr><td style="padding:16px 32px 32px;"><p style="margin:0;font-size:15px;line-height:1.6;color:' +
+				ink +
+				';">' +
+				estimate +
+				'</p></td></tr>';
 
 		// Array + join rather than one long `+` chain: this is a lot of markup, and a
 		// line-per-row stays reviewable.
@@ -176,31 +194,7 @@ onRecordAfterUpdateSuccess((e) => {
 				esc(intro) +
 				'</p>',
 			'</td></tr>',
-			// Tracking number, in the same label/value shape as the RSVP detail rows
-			'<tr><td style="padding:24px 32px 0;">',
-			'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>',
-			'<td style="padding:10px 12px 10px 0;font-size:13px;line-height:1.5;color:' +
-				muted +
-				';vertical-align:top;white-space:nowrap;">' +
-				trackingLabel +
-				'</td>',
-			'<td style="padding:10px 0;font-size:15px;line-height:1.5;color:' +
-				ink +
-				';vertical-align:top;font-weight:700;">' +
-				esc(tracking) +
-				'</td>',
-			'</tr></table>',
-			'</td></tr>',
-			// The one action this email exists for.
-			'<tr><td style="padding:16px 32px 32px;">',
-			'<a href="' +
-				esc(trackingUrl) +
-				'" style="display:inline-block;background:' +
-				accent +
-				';color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:8px;font-size:15px;font-weight:700;">' +
-				cta +
-				'</a>',
-			'</td></tr>',
+			deliveryRows,
 			// Footer band
 			'<tr><td style="padding:20px 32px;background:' +
 				cream +

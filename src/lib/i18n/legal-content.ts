@@ -202,7 +202,7 @@ const content: Record<LegalPageKey, Partial<Record<Locale, LegalPage>>> = {
 				{
 					heading: 'Envíos',
 					body: `<p>Enviamos a toda Suiza a través de <strong>Correos Suizos (Swiss Post)</strong>.</p>
-						<p>Preparamos los pedidos en los días siguientes a la confirmación del pago. Cuando tu pedido sale, te enviamos un correo con el <strong>número de seguimiento</strong> para que puedas seguir tu paquete.</p>`
+						<p>Preparamos los pedidos en los días siguientes a la confirmación del pago. Cuando tu pedido sale, te enviamos un correo, si es posible con el <strong>número de seguimiento</strong> para que puedas seguir tu paquete.</p>`
 				},
 				{
 					heading: 'Garantía: productos defectuosos o incorrectos',
@@ -221,7 +221,7 @@ const content: Record<LegalPageKey, Partial<Record<Locale, LegalPage>>> = {
 				{
 					heading: 'Versand',
 					body: `<p>Wir versenden in die ganze Schweiz über die <strong>Schweizerische Post (Swiss Post)</strong>.</p>
-						<p>Wir bereiten die Bestellungen in den Tagen nach der Zahlungsbestätigung vor. Sobald deine Bestellung unterwegs ist, senden wir dir eine E-Mail mit der <strong>Sendungsnummer</strong>, damit du dein Paket verfolgen kannst.</p>`
+						<p>Wir bereiten die Bestellungen in den Tagen nach der Zahlungsbestätigung vor. Sobald deine Bestellung unterwegs ist, senden wir dir eine E-Mail, wenn möglich mit der <strong>Sendungsnummer</strong>, damit du dein Paket verfolgen kannst.</p>`
 				},
 				{
 					heading: 'Gewährleistung: fehlerhafte oder falsche Produkte',

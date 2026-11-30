@@ -152,7 +152,7 @@ export const messages: Record<Locale, Record<string, string>> = {
 		'email.confirm.shipping': 'Envío',
 		'email.confirm.total': 'Total',
 		'email.confirm.closing':
-			'Te enviaremos otro correo con el número de seguimiento cuando tu pedido salga.',
+			'Te enviaremos otro correo cuando tu pedido salga, si es posible con el número de seguimiento.',
 		'email.confirm.signature': 'Casa de Cuentos',
 		'email.confirm.help': 'Si tienes alguna pregunta, responde a este correo o escríbenos a',
 		'email.confirm.orderSummary': 'Resumen del pedido',
@@ -426,7 +426,7 @@ export const messages: Record<Locale, Record<string, string>> = {
 		'email.confirm.shipping': 'Versand',
 		'email.confirm.total': 'Gesamt',
 		'email.confirm.closing':
-			'Sobald deine Bestellung versandt wurde, senden wir dir eine weitere E-Mail mit der Sendungsnummer.',
+			'Sobald deine Bestellung versandt wurde, senden wir dir eine weitere E-Mail, wenn möglich mit der Sendungsnummer.',
 		'email.confirm.signature': 'Casa de Cuentos',
 		'email.confirm.help': 'Bei Fragen antworte einfach auf diese E-Mail oder schreibe uns an',
 		'email.confirm.orderSummary': 'Bestellübersicht',

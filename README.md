@@ -39,10 +39,13 @@ unzip -o /tmp/pb.zip -d .bin pocketbase
 
 ### Fulfilment email (Phase 7)
 
-Marking a `paid` order **shipped** with a tracking number in the admin fires a
-`pb_hooks` hook (`pb_hooks/order_shipped_email.pb.js`) that emails the customer
-their Swiss Post tracking link via Resend. The hook reads `RESEND_API_KEY` and
-`MAIL_FROM` from the **OS environment via `$os.getenv`** — Vite's `.env` loading
+Marking a `paid` order **shipped** in the admin fires a `pb_hooks` hook
+(`pb_hooks/order_shipped_email.pb.js`) that emails the customer via Resend: with
+their Swiss Post tracking link if the order has a tracking number, otherwise with
+a delivery estimate matching the order's `shipping_urgency` (priority: 1 business
+day, economy: 2–3). Enter the number before (or in the same save as) marking the
+order shipped; adding it later sends no second email. The hook reads
+`RESEND_API_KEY` and `MAIL_FROM` from the **OS environment via `$os.getenv`** — Vite's `.env` loading
 reaches only the SvelteKit dev server, not PocketBase. To send for real, export
 them in the shell that launches `.bin/pocketbase serve`:
 
